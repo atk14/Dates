@@ -535,7 +535,7 @@ class Date{
 		if(!is_object($date)){
 			$date = Date::ByDate($date);
 		}
-		return Dates::GetDifference($date->getDate(),$this->getDate());
+		return Dates::GetDifference(is_object($date) ? $date->getDate() : null,$this->getDate());
 	}
 
 	/**
@@ -661,7 +661,7 @@ class Date{
 	 * @param Date $date Compared date.
 	 * @return bool
 	 */
-	function isTheSame($date){ return $this->compare($date)==0; }
+	function isTheSame($date){ return $this->compare($date)===0; }
 
 	/**
 	 * Alias for method isTheSame
@@ -1028,8 +1028,9 @@ class Date{
 	 * @ignore
 	 */
 	function _toString($date){
-		if(!is_string($date)){ $date = $date->getDate(); }
-		return $date;
+		if(is_string($date)){ return $date; }
+		if(is_object($date)){ return $date->getDate(); }
+		return null;
 	}
 
 	/**
