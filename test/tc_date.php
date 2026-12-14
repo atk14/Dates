@@ -287,6 +287,19 @@ class TcDate extends TcBase{
 		$this->assertEquals("31.1.2001",$date->toString("j.n.Y"));
 	}
 
+	function test_to_string_with_invalid_date(){
+		$date = new Date("not-a-date");
+
+		// invalid date must not silently format as today
+		$this->assertSame("",$date->toString()); // toString() always returns a string
+		$this->assertNull($date->format("Y-m-d"));
+		$this->assertNull($date->getId());
+		$this->assertNull($date->toGmdate());
+
+		$this->assertSame("",(string)$date);
+		$this->assertSame("","$date");
+	}
+
 	function test_add_years(){
 		$date = Date::ByDate("2008-01-01");
 		$date->addYear();
