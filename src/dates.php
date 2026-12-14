@@ -265,7 +265,7 @@ class Dates{
 		$from = Dates::_ToAr($date_from);
 		$to = Dates::_ToAr($date_to);
 
-		$celych_let = ($date_to - $date_from);
+		$celych_let = $to["y"] - $from["y"];
 
 		$_days1 = (float)Dates::CountDays("$from[y]-01-01",$date_from);
 		$_days2 = (float)Dates::CountDays("$to[y]-01-01",$date_to);

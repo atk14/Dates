@@ -21,4 +21,19 @@ class TcDates extends TcBase{
 		$this->assertEquals("1999-12-01",Dates::AddMonths("2008-01-01",-12*8-1));
 		$this->assertEquals("2000-02-01",Dates::AddMonths("2008-01-01",-12*8+1));
 	}
+
+	function test_count_years(){
+		$this->assertEquals(30.246575,round(Dates::CountYears("1977-07-25","2007-10-23"),6));
+		$this->assertEquals(0.99726,round(Dates::CountYears("2000-03-01","2001-03-01"),5));
+
+		$this->assertEquals(0,Dates::CountYears("2000-01-01","2000-01-01"));
+		$this->assertEquals(1,Dates::CountYears("2000-01-01","2001-01-01"));
+
+		// reversed date order -> negative result
+		$this->assertEquals(-30.246575,round(Dates::CountYears("2007-10-23","1977-07-25"),6));
+
+		// invalid input
+		$this->assertNull(Dates::CountYears("not-a-date","2007-10-23"));
+		$this->assertNull(Dates::CountYears("2007-10-23","not-a-date"));
+	}
 }
