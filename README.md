@@ -1,6 +1,8 @@
 Dates
 =====
 
+[![Tests](https://github.com/atk14/Dates/actions/workflows/tests.yml/badge.svg)](https://github.com/atk14/Dates/actions/workflows/tests.yml)
+
 Library for dates manipulation
 
 Installation
